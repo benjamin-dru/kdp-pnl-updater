@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Runs fetch_transactions.py at 09:00 on the 1st of every month.
+  If the Mac is asleep then, macOS runs it as soon as it wakes.
+  Output and errors go to ~/.enablebanking/fetch_transactions.log
+
+  Setup: replace YOUR-USERNAME (launchd doesn't understand ~), point the first
+  ProgramArguments entry at your python3 (run `which python3`), then copy this
+  file to ~/Library/LaunchAgents/ and run: launchctl load <path to this file>
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.example.fetch-transactions</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Library/Developer/CommandLineTools/usr/bin/python3</string>
+        <string>/Users/YOUR-USERNAME/.enablebanking/fetch_transactions.py</string>
+    </array>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Day</key>
+        <integer>1</integer>
+        <key>Hour</key>
+        <integer>9</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/YOUR-USERNAME/.enablebanking/fetch_transactions.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/YOUR-USERNAME/.enablebanking/fetch_transactions.log</string>
+</dict>
+</plist>

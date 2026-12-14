@@ -1,0 +1,18 @@
+# Secrets: never commit these
+private.key
+*.key
+*.pem
+config.json
+
+# Certificates: public, but no reason to publish them
+*.crt
+
+# Real financial data and logs
+*.csv
+*.xlsx
+*.log
+
+# Python and macOS clutter
+__pycache__/
+*.pyc
+.DS_Store

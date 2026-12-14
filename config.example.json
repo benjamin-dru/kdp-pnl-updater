@@ -1,0 +1,12 @@
+{
+  "application_id": "your-application-id-from-the-enable-banking-control-panel",
+  "account_uid": "filled-in-by-link_bank.py",
+  "output_folder": "/Users/your-username/PNL Bank Exports",
+  "consent_valid_until": "filled-in-by-link_bank.py",
+  "bank": {
+    "name": "Your bank, as named in the Enable Banking control panel",
+    "country": "Two-letter country code, e.g. ES",
+    "psu_type": "personal"
+  },
+  "redirect_url": "https://localhost/"
+}
